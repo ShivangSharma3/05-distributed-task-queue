@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dispatch · Task queue</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
+<body><header><nav><strong><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 11L18 3 34 11 18 19Z M2 18L18 26 34 18 M2 25L18 33 34 25" fill="none" stroke="#ffb064" stroke-width="3"/></svg> Dispatch</strong><a href="/docs">API docs ↗</a></nav></header>
+<main><div class="heading"><h1>Task queue</h1><span id="connection">Connecting…</span></div>
+<div class="summary"><div>Waiting<b id="waiting">0</b></div><div>Running<b id="running">0</b></div><div>Completed<b id="done">0</b></div><div>Dead letters<b id="dead">0</b></div></div>
+<div class="layout"><form id="create"><h2>New job</h2>
+<label>Task<select id="task"><option value="analyze">Analyze text</option><option value="slug">Generate URL slug</option><option value="unique-lines">Remove duplicate lines</option></select></label>
+<label>Input text<textarea id="text" required maxlength="10000" rows="4">Learn queues by building queues.</textarea></label>
+<div class="pair"><label>Start after (s)<input id="delay" type="number" min="0" max="86400" value="0" required></label><label>Work time (s)<input id="duration" type="number" min="0" max="10" value="2" required></label></div>
+<div class="pair"><label>Initial failures<input id="fail_first" type="number" min="0" max="5" value="0" required></label><label>Max attempts<input id="max_attempts" type="number" min="1" max="5" value="3" required></label></div>
+<small>Set initial failures to 1 to watch an automatic retry.</small>
+<label>Idempotency key <span>Optional</span><input id="key" maxlength="128" placeholder="e.g. report-42"></label>
+<button id="submit">Queue job →</button><p id="notice" role="status"></p></form>
+<div class="right"><section><div class="heading"><h2>Worker pool</h2><span id="total"></span></div><div id="workers"></div></section>
+<section><div class="heading"><h2>Recent jobs</h2><select id="filter" aria-label="Filter recent jobs"><option value="">All states</option><option>queued</option><option>scheduled</option><option>running</option><option>retry</option><option>done</option><option>dead</option></select></div>
+<div id="jobs"></div><p id="empty">Queue a job to see its progress here.</p></section>
+<section id="details" hidden><h2>Job details</h2><p id="meta"></p><pre id="result"></pre></section></div></div></main></body></html>
