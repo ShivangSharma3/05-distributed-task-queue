@@ -1,0 +1,23 @@
+x-worker: &worker
+  build: .
+  environment:
+    BROKER_URL: http://broker:8004
+  depends_on: [broker]
+services:
+  broker:
+    build: .
+    ports: ["127.0.0.1:8004:8004"]
+    environment:
+      QUEUE_DB: /data/queue.db
+    volumes: ["jobs:/data"]
+  atlas:
+    <<: *worker
+    command: python -m task_queue.worker atlas
+  nova:
+    <<: *worker
+    command: python -m task_queue.worker nova
+  orbit:
+    <<: *worker
+    command: python -m task_queue.worker orbit
+volumes:
+  jobs:
